@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Movies Library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎬 My Movies Library</h1>
+
+      <div class="controls">
+        <select id="collectionSelect" class="select-control">
+          <option value="Abdel">Abdel</option>
+          <option value="Mona">Mona</option>
+          <option value="Nora">Nora</option>
+        </select>
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search movies, series, or actors..."
+        />
+
+        <button id="clearSearch" class="secondary-btn">Clear</button>
+      </div>
+
+      <div id="moviesGrid"></div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="closeModal" class="close-btn">&times;</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

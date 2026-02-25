@@ -1,0 +1,233 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #141414;
+  color: white;
+}
+
+.container {
+  padding: 40px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.select-control,
+input {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  background: #1f1f1f;
+  color: white;
+}
+
+input {
+  flex: 1;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  background: #e50914;
+  color: white;
+}
+
+.secondary-btn {
+  background: #333;
+}
+
+#moviesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+/* CARD */
+
+.movie-card {
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  width: 160px;
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+.card-added {
+  box-shadow: 0 0 14px rgba(0, 200, 83, 0.5);
+}
+
+.poster-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.rating {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Hover Add Overlay */
+
+.hover-add {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.poster-wrapper:hover .hover-add {
+  opacity: 1;
+}
+
+/* Body */
+
+.card-body {
+  padding: 10px;
+}
+
+.movie-card h3 {
+  font-size: 13px;
+  min-height: 36px;
+  margin-bottom: 8px;
+}
+
+/* Collection Badges */
+
+.collections-row {
+  display: flex;
+  gap: 6px;
+}
+
+.collection-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a3a3a;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: relative;
+}
+
+.collection-badge:hover {
+  transform: scale(1.1);
+}
+
+.collection-badge.active {
+  background: #00c853;
+  box-shadow: 0 0 8px rgba(0, 200, 83, 0.8);
+}
+
+/* Tooltip */
+
+.collection-badge::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 36px;
+  background: #111;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.collection-badge:hover::after {
+  opacity: 1;
+}
+
+/* Modal */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1000;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #1f1f1f;
+  padding: 30px;
+  border-radius: 10px;
+  width: 650px;
+  max-width: 95%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
